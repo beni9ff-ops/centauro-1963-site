@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clube de Desbravadores Centauro - 1963 - Goiás</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Site oficial do Clube de Desbravadores Centauro, fundado em 1963, em Goiás. Informações sobre nossa história, atividades, calendário e como participar." />
+  <style>
+    :root {
+      --cor-primaria: #2563eb;
+      --cor-secundaria: #facc15;
+      --cor-escura: #0f172a;
+      --cor-clara: #f9fafb;
+      --cor-texto: #111827;
+      --cor-texto-claro: #e5e7eb;
+      --radius-grande: 18px;
+      --shadow-suave: 0 18px 45px rgba(15, 23, 42, 0.25);
+      --transicao: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #1d4ed8 0, #020617 45%, #000 100%);
+      color: var(--cor-clara);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout geral */
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 23, 42, 0.95),
+        rgba(15, 23, 42, 0.6),
+        transparent
+      );
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px 8px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 20%, #facc15, #f97316);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.7);
+      font-weight: 800;
+      font-size: 20px;
+      color: #0b1120;
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 6px;
+      color: #d1d5db;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(to right, #facc15, #22c55e, #3b82f6);
+      transition: width var(--transicao);
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+      gap: 28px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 3.1vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.75rem;
+      margin-bottom: 10px;
+      color: #e5e7eb;
+    }
+
+    .tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.9);
+    }
+
+    .tag span strong {
+      color: #facc15;
+    }
+
+    .hero-text p {
+      color: #cbd5f5;
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+      max-width: 520px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transicao);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #facc15, #fb923c);
+      color: #111827;
+      box-shadow: 0 16px 28px rgba(250, 204, 21, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 22px 35px rgba(251, 146, 60, 0.45);
+    }
+
+    .btn-outline {
+      background: rgba(15, 23, 42, 0.8);
+      color: #e5e7eb;
+      border-color: rgba(148, 163, 184, 0.7);
+    }
+
+    .btn-outline:hover {
+      background: rgba(15, 23, 42, 0.95);
+      border-color: #facc15;
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .hero-meta span strong {
+      color: #e5e7eb;
+    }
+
+    /* Card da direita */
+    .hero-card {
+      background: radial-gradient(circle at top left, #1d4ed8, #020617 55%);
+      border-radius: 26px;
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-suave);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      color: #e5e7eb;
+    }
+
+    .hero-card-badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-card-main {
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 18px;
+      padding: 12px 12px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .hero-card-main-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card-main-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .hero-card-main-text {
+      font-size: 0.8rem;
+      color: #cbd5f5;
+    }
+
+    .hero-card-taglist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .hero-card-tag {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(30, 64, 175, 0.9);
+      border: 1px solid rgba(129, 140, 248, 0.7);
+    }
+
+    .hero-card-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .hero-card-stat {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 11px;
+      padding: 6px 8px;
+      font-size: 0.72rem;
+      border: 1px solid rgba(75, 85, 99, 0.7);
+    }
+
+    .hero-card-stat strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #facc15;
+    }
+
+    .hero-card-footer {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: #e5e7eb;
+    }
+
+    .hero-card-sparkle {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.5), transparent);
+      top: -50px;
+      right: -40px;
+      opacity: 0.9;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    /* Seções */
+    section {
+      margin-top: 40px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: var(--radius-grande);
+      padding: 18px 16px 18px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.6);
+    }
+
+    section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    section .section-subtitle {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #9ca3af;
+      margin-bottom: 14px;
+    }
+
+    /* História */
+    .historia-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr);
+      gap: 18px;
+      font-size: 0.93rem;
+      color: #e5e7eb;
+    }
+
+    .historia-destaque {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px dashed rgba(148, 163, 184, 0.8);
+      font-size: 0.85rem;
+      color: #cbd5f5;
+    }
+
+    /* Atividades */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top, #1d4ed8 0, #020617 65%);
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.86rem;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .card small {
+      font-size: 0.72rem;
+      color: #9ca3af;
+    }
+
+    .card ul {
+      margin-top: 6px;
+      padding-left: 16px;
+      list-style: disc;
+    }
+
+    /* Calendário */
+    .calendar-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 16px;
+      font-size: 0.86rem;
+    }
+
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .event {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 12px;
+      padding: 8px 10px;
+      border: 1px solid rgba(75, 85, 99, 0.8);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .event-date {
+      min-width: 60px;
+      text-align: center;
+      border-radius: 10px;
+      padding: 4px 6px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      font-size: 0.72rem;
+      line-height: 1.2;
+    }
+
+    .event-date span {
+      display: block;
+    }
+
+    .event-date .day {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #facc15;
+    }
+
+    .event-main {
+      flex: 1;
+    }
+
+    .event-main h3 {
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .event-main p {
+      font-size: 0.8rem;
+      color: #cbd5f5;
+    }
+
+    .calendar-note {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 16px;
+      padding: 10px 12px;
+      border: 1px dashed rgba(148, 163, 184, 0.8);
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    /* Equipe */
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      font-size: 0.86rem;
+    }
+
+    .staff-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 16px;
+      padding: 10px 10px 10px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .staff-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 2px solid rgba(250, 204, 21, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: radial-gradient(circle at 30% 20%, #facc15, #f97316);
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .staff-role {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+    }
+
+    /* Galeria */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.4fr;
+      gap: 14px;
+    }
+
+    .gallery-main {
+      background: linear-gradient(135deg, #0f172a, #020617);
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      padding: 10px;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.86rem;
+    }
+
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .gallery-thumb {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 12px;
+      padding: 8px;
+      border: 1px solid rgba(75, 85, 99, 0.8);
+    }
+
+    .gallery-thumb strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Contato */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+
+    .contact-info {
+      font-size: 0.86rem;
+      color: #e5e7eb;
+    }
+
+    .contact-info dl {
+      margin-top: 10px;
+    }
+
+    .contact-info dt {
+      font-weight: 600;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #cbd5f5;
+    }
+
+    .contact-info dd {
+      margin-left: 0;
+      color: #e5e7eb;
+      font-size: 0.84rem;
+    }
+
+    .contact-form {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 16px;
+      padding: 10px 12px 12px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      font-size: 0.85rem;
+    }
+
+    .contact-form label {
+      display: block;
+      margin-top: 6px;
+      margin-bottom: 3px;
+      font-size: 0.8rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      padding: 7px 8px;
+      font: inherit;
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      resize: vertical;
+      min-height: 34px;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #facc15;
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.7);
+    }
+
+    .contact-form button {
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .contact-msg {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: #22c55e;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.78rem;
+      color: #9ca3af;
+      padding-bottom: 10px;
+    }
+
+    footer span {
+      color: #facc15;
+    }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+      .hero,
+      .historia-grid,
+      .calendar-layout,
+      .contact-layout,
+      .gallery-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .cards-grid,
+      .staff-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .nav-links {
+        font-size: 0.75rem;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .cards-grid,
+      .staff-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      section {
+        padding: 16px 14px 16px;
+      }
+
+      .page {
+        padding-inline: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="logo">
+        <div class="logo-badge">C</div>
+        <div>
+          <div class="logo-text-main">Centauro</div>
+          <div class="logo-text-sub">Desbravadores • Goiás • 1963</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#atividades">Atividades</a>
+        <a href="#calendario">Calendário</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    <!-- HERO -->
+    <section id="inicio" style="margin-top: 20px">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="tag">
+            <div class="tag-dot"></div>
+            <span>Clube de Desbravadores <strong>Centauro</strong> • desde 1963</span>
+          </div>
+          <h1>Clube de Desbravadores Centauro<br />Tradição, fé e aventura em Goiás.</h1>
+          <p>
+            O Centauro é um dos clubes de desbravadores mais tradicionais de Goiás,
+            ativo desde 1963. Através de atividades ao ar livre, disciplina,
+            amizade e serviço, ajudamos crianças e adolescentes a crescerem
+            fortes na fé, no caráter e na liderança.
+          </p>
+          <div class="hero-buttons">
+            <a href="#contato" class="btn btn-primary">Quero participar</a>
+            <a href="#historia" class="btn btn-outline">Conhecer nossa história</a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>Faixa etária:</strong> 10 a 15 anos</span>
+            <span><strong>Encontros:</strong> sábados à tarde</span>
+            <span><strong>Cidade:</strong> Goiás (GO)</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Destaques do clube">
+          <div class="hero-card-sparkle"></div>
+          <div class="hero-card-header">
+            <div class="hero-card-badge">
+              🏕️ Destaques
+            </div>
+            <span>Desde 1963 em missão</span>
+          </div>
+          <div class="hero-card-main">
+            <div class="hero-card-main-top">
+              <div>
+                <div class="hero-card-main-title">Um clube com história</div>
+                <div class="hero-card-main-text">
+                  Mais de cinco décadas formando desbravadores em Goiás, com
+                  foco em valores cristãos, espírito de equipe e amor pela
+                  natureza.
+                </div>
+                <div class="hero-card-taglist">
+                  <span class="hero-card-tag">Acampamentos</span>
+                  <span class="hero-card-tag">Unidade &amp; Ordem Unida</span>
+                  <span class="hero-card-tag">Serviço à comunidade</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-card-stats">
+              <div class="hero-card-stat">
+                <span>Fundado em</span>
+                <strong>1963</strong>
+                <span>Tradição viva</span>
+              </div>
+              <div class="hero-card-stat">
+                <span>Geração</span>
+                <strong>+60</strong>
+                <span>anos de história</span>
+              </div>
+              <div class="hero-card-stat">
+                <span>Foco</span>
+                <strong>Fé</strong>
+                <span>caráter &amp; aventura</span>
+              </div>
+            </div>
+
+            <div class="hero-card-footer">
+              <span>“O desbravador sempre pronto!”</span>
+              <span>📍 Goiás • GO</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- HISTÓRIA -->
+    <section id="historia">
+      <h2>História do Clube</h2>
+      <p class="section-subtitle">1963 • UMA CAMINHADA DE FÉ EM GOIÁS</p>
+
+      <div class="historia-grid">
+        <div>
+          <p>
+            O Clube de Desbravadores <strong>Centauro</strong> nasceu em
+            <strong>1963</strong>, em Goiás, com o sonho de reunir juvenis e
+            adolescentes em torno de um propósito: aprender mais sobre Deus,
+            a natureza e o serviço ao próximo.
+          </p>
+          <br />
+          <p>
+            Ao longo dos anos o Centauro participou de acampamentos,
+            investiduras, camporis, projetos sociais, desfiles cívicos,
+            caminhadas e muitas outras atividades que marcaram gerações.  
+          </p>
+          <br />
+          <p>
+            Mesmo com mudanças de diretoria, membros e épocas, um ponto não
+            muda: o compromisso em formar desbravadores dedicados,
+            responsáveis, criativos e apaixonados por Cristo.
+          </p>
+        </div>
+        <div class="historia-destaque">
+          <strong>Lema do clube:</strong><br />
+          <em>“O amor de Cristo nos guia e o espírito de desbravador nos move.”</em>
+          <br /><br />
+          <strong>Identidade:</strong>
+          <ul style="margin-top: 4px; padding-left: 18px;">
+            <li>Fidelidade à Palavra de Deus</li>
+            <li>Respeito à natureza e ao próximo</li>
+            <li>Uniforme, disciplina e alegria</li>
+            <li>Trabalho em equipe e liderança</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE / INFO GERAL -->
+    <section id="sobre">
+      <h2>Sobre o Clube Centauro</h2>
+      <p class="section-subtitle">QUEM SOMOS E COMO FUNCIONAMOS</p>
+
+      <p style="font-size: 0.93rem; color: #e5e7eb;">
+        O Clube de Desbravadores Centauro é um ministério da Igreja Adventista
+        do Sétimo Dia, voltado para meninos e meninas de 10 a 15 anos.  
+        Trabalhamos em unidades, com atividades práticas que envolvem:
+        espiritualidade, cidadania, sobrevivência na natureza, disciplina,
+        amizade e serviço comunitário.
+      </p>
+      <br />
+      <p style="font-size: 0.9rem; color: #cbd5f5;">
+        Se você tem essa idade, ou é pai/mãe/responsável e quer que seu filho faça
+        parte de um projeto que une aventura e valores cristãos, o Centauro é o
+        lugar certo.
+      </p>
+    </section>
+
+    <!-- ATIVIDADES -->
+    <section id="atividades">
+      <h2>Atividades do Clube</h2>
+      <p class="section-subtitle">ROTINA, ESPECIALIDADES E AVENTURAS</p>
+
+      <p style="font-size: 0.9rem; color: #e5e7eb;">
+        Nossa programação mistura aprendizado sério com muita diversão. Veja
+        alguns exemplos do que fazemos durante o ano:
+      </p>
+
+      <div class="cards-grid">
+        <article class="card">
+          <h3>Reuniões Semanais</h3>
+          <small>Sábados à tarde</small>
+          <ul>
+            <li>Classe bíblica e meditação</li>
+            <li>Treino de ordem unida</li>
+            <li>Brincadeiras e dinâmica de grupo</li>
+            <li>Ensaios para programas especiais</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Acampamentos</h3>
+          <small>Fins de semana especiais</small>
+          <ul>
+            <li>Montagem de barracas e cozinha ao ar livre</li>
+            <li>Passeios, trilhas e fogueira</li>
+            <li>Provas de orientação e nós</li>
+            <li>Momentos de louvor e testemunhos</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Serviço à Comunidade</h3>
+          <small>Praticando o amor na prática</small>
+          <ul>
+            <li>Arrecadação de alimentos e roupas</li>
+            <li>Visitas solidárias</li>
+            <li>Participação em ações sociais</li>
+            <li>Atividades com a igreja e o bairro</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- CALENDÁRIO -->
+    <section id="calendario">
+      <h2>Calendário de Atividades</h2>
+      <p class="section-subtitle">EXEMPLO DE PROGRAMAÇÃO ANUAL</p>
+
+      <div class="calendar-layout">
+        <div>
+          <p style="font-size: 0.88rem; color: #e5e7eb; margin-bottom: 8px;">
+            Confira uma sugestão de programação (ajuste as datas reais do seu clube):
+          </p>
+
+          <div class="event-list">
+            <div class="event">
+              <div class="event-date">
+                <span class="day">15</span>
+                <span>MAR</span>
+              </div>
+              <div class="event-main">
+                <h3>Abertura Oficial do Ano</h3>
+                <p>Cerimônia de abertura, apresentação das unidades e foco espiritual
+                  para todo o ano.</p>
+              </div>
+            </div>
+
+            <div class="event">
+              <div class="event-date">
+                <span class="day">27</span>
+                <span>ABR</span>
+              </div>
+              <div class="event-main">
+                <h3>Mutirão da Comunidade</h3>
+                <p>Ação social em bairro da cidade, com doação de roupas e alimentos.</p>
+              </div>
+            </div>
+
+            <div class="event">
+              <div class="event-date">
+                <span class="day">18</span>
+                <span>JUL</span>
+              </div>
+              <div class="event-main">
+                <h3>Acampamento de Inverno</h3>
+                <p>Final de semana com trilhas, fogueira, provas em equipe e muita
+                  aventura.</p>
+              </div>
+            </div>
+
+            <div class="event">
+              <div class="event-date">
+                <span class="day">12</span>
+                <span>OUT</span>
+              </div>
+              <div class="event-main">
+                <h3>Dia das Crianças Desbravador</h3>
+                <p>Programação especial com gincanas, brincadeiras e convidados.</p>
+              </div>
+            </div>
+
+            <div class="event">
+              <div class="event-date">
+                <span class="day">06</span>
+                <span>DEZ</span>
+              </div>
+              <div class="event-main">
+                <h3>Investidura &amp; Encerramento</h3>
+                <p>Entrega de lenços, classes, especialidades e festa de encerramento.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="calendar-note">
+          <strong>Importante:</strong><br />
+          Este calendário é apenas um modelo.  
+          Atualize com as datas oficiais do seu distrito, associação e os
+          camporis em que o Centauro participa.<br /><br />
+          <em>Dica:</em> você pode transformar esta parte em uma tabela ou
+          conectar com um calendário do Google, se quiser algo mais avançado.
+        </aside>
+      </div>
+    </section>
+
+    <!-- EQUIPE -->
+    <section id="equipe">
+      <h2>Equipe de Liderança</h2>
+      <p class="section-subtitle">QUEM CUIDA DO CLUBE</p>
+
+      <p style="font-size: 0.9rem; color: #e5e7eb; margin-bottom: 10px;">
+        Os nomes abaixo são exemplos. Substitua pelos líderes atuais do
+        Clube de Desbravadores Centauro.
+      </p>
+
+      <div class="staff-grid">
+        <article class="staff-card">
+          <div class="staff-avatar">D</div>
+          <div class="staff-role">Diretor(a)</div>
+          <strong>Nome do Diretor</strong>
+          <span>Responsável geral pelo clube, planejamento e liderança espiritual.</span>
+        </article>
+
+        <article class="staff-card">
+          <div class="staff-avatar">A</div>
+          <div class="staff-role">Diretor(a) Associado(a)</div>
+          <strong>Nome do Associado</strong>
+          <span>Apoia a direção, coordena atividades e acompanha as unidades.</span>
+        </article>
+
+        <article class="staff-card">
+          <div class="staff-avatar">S</div>
+          <div class="staff-role">Secretário(a)</div>
+          <strong>Nome do Secretário</strong>
+          <span>Cuida dos registros, fichas, sistema e relatórios do clube.</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria">
+      <h2>Galeria &amp; Memórias</h2>
+      <p class="section-subtitle">FOTOS, HISTÓRIAS E MOMENTOS ESPECIAIS</p>
+
+      <div class="gallery-grid">
+        <div class="gallery-main">
+          <div>
+            <strong>Espaço para fotos antigas do Centauro</strong>
+            <p style="margin-top: 4px;">
+              Aqui você pode colocar fotos antigas do clube: desfiles, acampamentos,
+              primeiras formações, primeiros uniformes, viagens e camporis
+              históricos.
+            </p>
+            <p style="margin-top: 6px; font-size: 0.82rem; color: #cbd5f5;">
+              Basta substituir este bloco por uma imagem ou usar um carrossel
+              de fotos se você tiver conhecimento em HTML/JS.
+            </p>
+          </div>
+          <p style="margin-top: 10px; font-size: 0.8rem; color: #9ca3af;">
+            Dica: faça uma linha do tempo com fotos desde 1963 até hoje. Isso
+            valoriza a história do clube em Goiás.
+          </p>
+        </div>
+
+        <div class="gallery-thumbs">
+          <div class="gallery-thumb">
+            <strong>Acampamento histórico</strong>
+            <span>Foto de acampamento antigo do Centauro, com bandeiras e
+              barracas alinhadas.</span>
+          </div>
+          <div class="gallery-thumb">
+            <strong>Desfile cívico</strong>
+            <span>Registro do clube desfilando uniformizado nas ruas de Goiás.</span>
+          </div>
+          <div class="gallery-thumb">
+            <strong>Campori</strong>
+            <span>Bandeirão do Centauro em algum campori regional ou de campo.</span>
+          </div>
+          <div class="gallery-thumb">
+            <strong>Unidades</strong>
+            <span>Foto das unidades alinhadas, com seus líderes e estandartes.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <h2>Contato &amp; Localização</h2>
+      <p class="section-subtitle">COMO FALAR COM O CLUBE CENTAURO</p>
+
+      <div class="contact-layout">
+        <div class="contact-info">
+          <p>
+            Quer fazer parte do Clube de Desbravadores Centauro ou obter mais
+            informações? Fale com a nossa equipe de liderança.
+          </p>
+
+          <dl>
+            <dt>Reuniões:</dt>
+            <dd>Sábados • 14h30 às 17h30 (ajuste conforme sua realidade)</dd>
+
+            <dt>Igreja/Local:</dt>
+            <dd>Igreja Adventista do Sétimo Dia - [Nome do bairro / cidade, GO]</dd>
+
+            <dt>Endereço:</dt>
+            <dd>[Rua, número, bairro, cidade, Goiás]</dd>
+
+            <dt>E-mail:</dt>
+            <dd>contato@clube-centauro1963.com (exemplo)</dd>
+
+            <dt>WhatsApp:</dt>
+            <dd>(00) 0 0000-0000 (coloque o contato oficial do clube)</dd>
+          </dl>
+        </div>
+
+        <form class="contact-form" onsubmit="handleFormSubmit(event)">
+          <p><strong>Envie uma mensagem rápida</strong></p>
+
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" placeholder="Seu nome" required />
+
+          <label for="contatoField">E-mail ou WhatsApp</label>
+          <input
+            id="contatoField"
+            name="contatoField"
+            type="text"
+            placeholder="Como podemos retornar?"
+            required
+          />
+
+          <label for="mensagem">Mensagem</label>
+          <textarea
+            id="mensagem"
+            name="mensagem"
+            rows="3"
+            placeholder="Ex.: Quero matricular meu filho no clube..."
+            required
+          ></textarea>
+
+          <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+          <div id="contactMsg" class="contact-msg">
+            Mensagem registrada! Em um site real, este formulário enviaria seus dados
+            para o clube.
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Clube de Desbravadores <span>Centauro</span> • Goiás • Fundado em 1963<br />
+        Este site é um modelo. Personalize com as informações oficiais do clube.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const msg = document.getElementById("contactMsg");
+      if (msg) {
+        msg.style.display = "block";
+      }
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
